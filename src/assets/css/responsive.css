@@ -10,7 +10,6 @@
 
   .site-container {
     gap: 20px;
-    padding: 18px;
   }
 
   .site-main {
@@ -124,8 +123,6 @@
   .site-container {
     display: flex;
     flex-direction: column;
-
-    padding: 16px;
     gap: 16px;
   }
 
@@ -252,4 +249,78 @@
   .section-heading h2 { font-size: 26px; }
   .cta-section { align-items: flex-start; flex-direction: column; }
   .cta-button { width: 100%; }
+}
+
+/* ========================================
+   IMAGE TOOL WORKSPACE
+======================================== */
+
+@media (max-width: 900px) {
+  .image-workspace { grid-template-columns: 1fr; }
+  .image-dropzone, .image-preview-card { min-height: 360px; }
+  .image-preview-stage { min-height: 290px; }
+}
+
+@media (max-width: 480px) {
+  .hero { border-radius: 14px; padding: 34px 18px 20px; }
+  .hero h1 { font-size: 36px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .button { width: 100%; }
+  .hero-benefits { gap: 10px 14px; }
+  .tool-window { border-radius: 12px; }
+  .upload-area { min-height: 220px; }
+  .section-heading { display: block; }
+  .section-heading .text-link { display: inline-block; margin-top: 10px; }
+  .section-heading h2 { font-size: 26px; }
+  .cta-section { align-items: flex-start; flex-direction: column; }
+  .cta-button { width: 100%; }
+  .image-tool-heading h2 { font-size: 28px; }
+  .image-tool-tabs { overflow-x: auto; }
+  .image-tool-tab { flex: 0 0 auto; min-width: 82px; }
+  .image-dropzone { min-height: 330px; }
+  .image-preview-card { min-height: 330px; }
+  .image-preview-stage { min-height: 260px; }
+  .image-controls-column { padding: 16px; }
+  .dimension-fields { grid-template-columns: 1fr; }
+}
+
+/* ========================================
+   VIDEO TOOL WORKSPACE
+======================================== */
+
+@media (max-width: 900px) {
+  .video-workspace { grid-template-columns: 1fr; }
+  .video-dropzone, .video-preview-card { min-height: 360px; }
+  .video-preview-stage { min-height: 290px; }
+}
+
+@media (max-width: 480px) {
+  .video-tool-heading h2 { font-size: 28px; }
+  .video-tool-tabs { overflow-x: auto; }
+  .video-tool-tab { flex: 0 0 auto; min-width: 82px; }
+  .video-dropzone { min-height: 330px; }
+  .video-preview-card { min-height: 330px; }
+  .video-preview-stage { min-height: 260px; }
+  .video-controls-column { padding: 16px; }
+  .time-fields { grid-template-columns: 1fr; }
+}
+
+/* ========================================
+   PDF TOOL WORKSPACE
+======================================== */
+
+@media (max-width: 900px) {
+  .pdf-workspace { grid-template-columns: 1fr; }
+  .pdf-dropzone { min-height: 280px; }
+}
+
+@media (max-width: 480px) {
+  .pdf-tool-heading h2 { font-size: 28px; }
+  .pdf-tool-tabs { overflow-x: auto; }
+  .pdf-tool-tab { flex: 0 0 auto; min-width: 82px; }
+  .pdf-dropzone { min-height: 250px; }
+  .pdf-controls-column { padding: 16px; }
+  .pdf-file-item { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  .pdf-file-order { grid-column: 2; }
+  .pdf-remove-button { grid-column: 3; grid-row: 1; }
 }

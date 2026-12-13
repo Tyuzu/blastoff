@@ -4,6 +4,102 @@ title: Free Image Tools
 description: Resize, crop, compress, and convert image files directly in your browser.
 permalink: /image-tools/
 ---
-<h2>Image tools</h2>
-<p>Choose a browser-based tool to resize, compress, convert, crop, or enhance an image.</p>
-<ul><li>Image converter</li><li>Image compressor</li><li>Image resizer &amp; cropper</li><li>Photo editor &amp; filters</li></ul>
+
+<section class="image-tool-shell" aria-labelledby="image-tools-heading">
+  <div class="image-tool-heading">
+    <p class="eyebrow"><span></span> Browser image studio</p>
+    <h2 id="image-tools-heading">Edit your image</h2>
+    <p>Resize, compress, convert, and enhance your image locally in your browser.</p>
+  </div>
+
+  <div class="image-tool-tabs" role="tablist" aria-label="Image tools">
+    <button type="button" role="tab" aria-selected="true" aria-controls="resize-panel" id="resize-tab" class="image-tool-tab active" data-tool="resize">Resize</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="compress-panel" id="compress-tab" class="image-tool-tab" data-tool="compress">Compress</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="convert-panel" id="convert-tab" class="image-tool-tab" data-tool="convert">Convert</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="effects-panel" id="effects-tab" class="image-tool-tab" data-tool="effects">Filters</button>
+  </div>
+
+  <div class="image-workspace">
+    <div class="image-upload-column">
+      <label class="image-dropzone" id="image-dropzone" for="image-file-input">
+        <input id="image-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp">
+        <span class="image-drop-icon" aria-hidden="true">↑</span>
+        <strong>Drop an image here</strong>
+        <small>or click to browse · JPG, PNG, WebP, GIF, BMP</small>
+        <span class="image-browse-button">Choose image</span>
+      </label>
+
+      <div class="image-preview-card" id="image-preview-card" hidden>
+        <div class="image-preview-heading">
+          <div>
+            <strong id="image-file-name">Image</strong>
+            <small id="image-file-details">0 × 0 · 0 KB</small>
+          </div>
+          <button type="button" class="image-remove-button" id="image-remove-button">Remove</button>
+        </div>
+        <div class="image-preview-stage">
+          <img id="image-preview" alt="Selected image preview">
+        </div>
+      </div>
+    </div>
+
+    <div class="image-controls-column">
+      <div class="tool-panel active" id="resize-panel" role="tabpanel" aria-labelledby="resize-tab">
+        <h3>Resize image</h3>
+        <p>Set exact dimensions or scale the original proportionally.</p>
+        <div class="dimension-fields">
+          <label>Width <span><input id="resize-width" type="number" min="1" max="10000"> px</span></label>
+          <label>Height <span><input id="resize-height" type="number" min="1" max="10000"> px</span></label>
+        </div>
+        <label class="image-check-row"><input id="lock-ratio" type="checkbox" checked> Keep aspect ratio</label>
+        <label class="image-select-label">Resize mode
+          <select id="resize-mode">
+            <option value="fit" selected>Fit proportions</option>
+            <option value="crop">Crop to exact size</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tool-panel" id="compress-panel" role="tabpanel" aria-labelledby="compress-tab" hidden>
+        <h3>Compress image</h3>
+        <p>Reduce file size with adjustable quality. JPG and WebP work best.</p>
+        <div class="quality-control">
+          <div><label for="quality-range">Quality</label><strong id="quality-value">82%</strong></div>
+          <input id="quality-range" type="range" min="10" max="100" value="82">
+        </div>
+      </div>
+
+      <div class="tool-panel" id="convert-panel" role="tabpanel" aria-labelledby="convert-tab" hidden>
+        <h3>Convert format</h3>
+        <p>Export the image as a different image format.</p>
+        <label class="image-select-label">Output format
+          <select id="output-format">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp" selected>WebP</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tool-panel" id="effects-panel" role="tabpanel" aria-labelledby="effects-tab" hidden>
+        <h3>Apply filter</h3>
+        <p>Fine-tune the image appearance before downloading.</p>
+        <label>Brightness <span class="filter-value" id="brightness-value">100%</span><input id="brightness-range" type="range" min="0" max="200" value="100"></label>
+        <label>Contrast <span class="filter-value" id="contrast-value">100%</span><input id="contrast-range" type="range" min="0" max="200" value="100"></label>
+        <label class="image-check-row"><input id="grayscale-check" type="checkbox"> Grayscale</label>
+        <label class="image-check-row"><input id="sepia-check" type="checkbox"> Sepia</label>
+      </div>
+
+      <div class="output-summary" id="output-summary" hidden>
+        <span>Estimated output</span>
+        <strong id="output-size">—</strong>
+      </div>
+
+      <button type="button" class="image-download-button" id="image-download-button" disabled>
+        <span id="download-button-label">Download resized image</span>
+        <span aria-hidden="true">↓</span>
+      </button>
+      <p class="image-status" id="image-status" aria-live="polite">Select an image to begin.</p>
+    </div>
+  </div>
+</section>

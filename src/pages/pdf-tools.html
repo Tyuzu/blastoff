@@ -1,9 +1,78 @@
 ---
 layout: layouts/layout.liquid
 title: Free PDF Tools
-description: Merge, split, compress, and prepare PDF documents online.
+description: Merge, split, optimize, and convert images to PDF directly in your browser.
 permalink: /pdf-tools/
 ---
-<h2>PDF tools</h2>
-<p>Complete common PDF tasks securely from any modern browser.</p>
-<ul><li>Merge PDF</li><li>Split PDF</li><li>Compress PDF</li><li>Scan &amp; OCR documents</li></ul>
+
+<section class="pdf-tool-shell" aria-labelledby="pdf-tools-heading">
+  <div class="pdf-tool-heading">
+    <p class="eyebrow"><span></span> Browser PDF studio</p>
+    <h2 id="pdf-tools-heading">Work with PDF files</h2>
+    <p>Merge, split, optimize, or create PDFs locally in your browser.</p>
+  </div>
+
+  <div class="pdf-tool-tabs" role="tablist" aria-label="PDF tools">
+    <button type="button" role="tab" aria-selected="true" class="pdf-tool-tab active" data-tool="merge">Merge</button>
+    <button type="button" role="tab" aria-selected="false" class="pdf-tool-tab" data-tool="split">Split</button>
+    <button type="button" role="tab" aria-selected="false" class="pdf-tool-tab" data-tool="optimize">Optimize</button>
+    <button type="button" role="tab" aria-selected="false" class="pdf-tool-tab" data-tool="images">Images to PDF</button>
+  </div>
+
+  <div class="pdf-workspace">
+    <div class="pdf-upload-column">
+      <label class="pdf-dropzone" id="pdf-dropzone" for="pdf-file-input">
+        <input id="pdf-file-input" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple>
+        <span class="pdf-drop-icon" aria-hidden="true">PDF</span>
+        <strong id="pdf-drop-title">Drop PDF files here</strong>
+        <small id="pdf-drop-help">PDF files · up to 50 MB each</small>
+        <span class="pdf-browse-button">Choose files</span>
+      </label>
+
+      <div class="pdf-file-list" id="pdf-file-list" aria-live="polite"></div>
+    </div>
+
+    <div class="pdf-controls-column">
+      <div class="pdf-panel active" id="merge-panel">
+        <h3>Merge PDF files</h3>
+        <p>Combine multiple PDFs in the order shown.</p>
+      </div>
+
+      <div class="pdf-panel" id="split-panel" hidden>
+        <h3>Split PDF pages</h3>
+        <p>Enter the pages to extract. Use commas or ranges, such as 1,3,5-7.</p>
+        <label class="pdf-text-label">Pages
+          <input id="split-pages" type="text" placeholder="Example: 1-3, 5">
+        </label>
+      </div>
+
+      <div class="pdf-panel" id="optimize-panel" hidden>
+        <h3>Optimize PDF</h3>
+        <p>Remove metadata and rewrite the document structure to reduce clutter. This does not recompress embedded images.</p>
+      </div>
+
+      <div class="pdf-panel" id="images-panel" hidden>
+        <h3>Images to PDF</h3>
+        <p>Add JPG or PNG images and create a PDF page for each image.</p>
+        <label class="pdf-select-label">Page size
+          <select id="image-page-size">
+            <option value="fit" selected>Fit image</option>
+            <option value="a4">A4</option>
+            <option value="letter">US Letter</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="pdf-output-summary" id="pdf-output-summary" hidden>
+        <span id="pdf-summary-label">Selected files</span>
+        <strong id="pdf-summary-value">0</strong>
+      </div>
+
+      <button type="button" class="pdf-action-button" id="pdf-action-button" disabled>
+        <span id="pdf-action-label">Merge PDF files</span>
+        <span aria-hidden="true">↓</span>
+      </button>
+      <p class="pdf-status" id="pdf-status" aria-live="polite">Select PDF files to begin.</p>
+    </div>
+  </div>
+</section>

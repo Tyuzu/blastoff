@@ -1,9 +1,97 @@
 ---
 layout: layouts/layout.liquid
 title: Free Video Tools
-description: Trim, convert, compress, and filter video files in your browser.
+description: Trim, convert, compress, and process video files directly in your browser.
 permalink: /video-tools/
 ---
-<h2>Video tools</h2>
-<p>Work with video files quickly without installing a desktop application.</p>
-<ul><li>Video trimmer</li><li>Video converter</li><li>Video compressor</li><li>Video filters &amp; effects</li></ul>
+
+<section class="video-tool-shell" aria-labelledby="video-tools-heading">
+  <div class="video-tool-heading">
+    <p class="eyebrow"><span></span> Browser video studio</p>
+    <h2 id="video-tools-heading">Edit your video</h2>
+    <p>Preview, trim, mute, and export video using your browser.</p>
+  </div>
+
+  <div class="video-tool-tabs" role="tablist" aria-label="Video tools">
+    <button type="button" role="tab" aria-selected="true" class="video-tool-tab active" data-tool="trim">Trim</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="compress">Compress</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="convert">Convert</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="mute">Mute</button>
+  </div>
+
+  <div class="video-workspace">
+    <div class="video-preview-column">
+      <label class="video-dropzone" id="video-dropzone" for="video-file-input">
+        <input id="video-file-input" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime">
+        <span class="video-drop-icon" aria-hidden="true">▶</span>
+        <strong>Drop a video here</strong>
+        <small>MP4, WebM, MOV, or OGG · up to 200 MB</small>
+        <span class="video-browse-button">Choose video</span>
+      </label>
+
+      <div class="video-preview-card" id="video-preview-card" hidden>
+        <div class="video-preview-heading">
+          <div>
+            <strong id="video-file-name">Video</strong>
+            <small id="video-file-details">0:00 · 0 MB</small>
+          </div>
+          <button type="button" class="video-remove-button" id="video-remove-button">Remove</button>
+        </div>
+        <div class="video-preview-stage">
+          <video id="video-preview" controls playsinline></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-controls-column">
+      <div class="video-panel active" id="trim-panel">
+        <h3>Trim video</h3>
+        <p>Select the section to keep.</p>
+        <div class="time-fields">
+          <label>Start <span><input id="trim-start" type="number" min="0" step="0.1" value="0"> sec</span></label>
+          <label>End <span><input id="trim-end" type="number" min="0" step="0.1" value="0"> sec</span></label>
+        </div>
+        <button type="button" class="preview-range-button" id="preview-range-button">Preview selected range</button>
+      </div>
+
+      <div class="video-panel" id="compress-panel" hidden>
+        <h3>Compress video</h3>
+        <p>Export at a smaller resolution and lower bitrate.</p>
+        <label class="video-select-label">Resolution
+          <select id="compression-resolution">
+            <option value="source">Original</option>
+            <option value="1080">1080p</option>
+            <option value="720" selected>720p</option>
+            <option value="480">480p</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="video-panel" id="convert-panel" hidden>
+        <h3>Convert video</h3>
+        <p>Export the video as WebM in your browser.</p>
+        <label class="video-select-label">Output format
+          <select id="video-output-format">
+            <option value="video/webm" selected>WebM</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="video-panel" id="mute-panel" hidden>
+        <h3>Remove audio</h3>
+        <p>Export a silent copy of the video while keeping its original resolution.</p>
+      </div>
+
+      <div class="video-output-summary" id="video-output-summary" hidden>
+        <span>Original file</span>
+        <strong id="video-original-size">—</strong>
+      </div>
+
+      <button type="button" class="video-export-button" id="video-export-button" disabled>
+        <span id="video-export-label">Export trimmed video</span>
+        <span aria-hidden="true">↓</span>
+      </button>
+      <p class="video-status" id="video-status" aria-live="polite">Select a video to begin.</p>
+    </div>
+  </div>
+</section>
