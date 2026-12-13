@@ -1,91 +1,102 @@
 ---
 layout: layouts/layout.liquid
-title: Free Online Image, Video & PDF Tools | {{ site.name }}
-description: Convert, edit, and compress images, videos, and PDFs directly in your browser. Fast, free, and secure online media and document utilities.
+title: Free Online Image, Video & PDF Tools
+description: Convert, edit, resize, compress, and merge your files directly in your browser. Fast, private, and free.
 permalink: /
 bodyClass: home-page
 showPageTitle: false
-
-breadcrumbs:
-  - title: Home
-    url: /
-
-secondaryNavigation:
-  - title: Overview
-    url: /
-  - title: Latest
-    url: /latest/
-  - title: Popular
-    url: /popular/
-
-sidebar:
-  title: Explore
-  items:
-    - title: About Us
-      url: /about/
-      children:
-        - title: Our Story
-          url: /about/story/
-        - title: Our Team
-          url: /about/team/
-
-    - title: Services
-      url: /services/
-      children:
-        - title: Development
-          url: /services/development/
-        - title: Design
-          url: /services/design/
 ---
 
 <section class="hero" aria-labelledby="hero-heading">
-
-  <h1 id="hero-heading">Free Online Image, Video &amp; PDF Tools</h1>
-
-  <p>
-    Convert, edit, resize, and merge your media and documents instantly in your browser—no software installation required.
-  </p>
-
-  <a href="/about/" class="button" aria-label="Learn more about {{ site.name }} and our online tools">
-    Learn More About Us
-  </a>
-
+  <div class="hero-content">
+    <p class="eyebrow"><span></span> Free tools for everyday files</p>
+    <h1 id="hero-heading">Get more done with<br><strong>simple online tools.</strong></h1>
+    <p class="hero-description">Convert, compress, resize, trim, and merge files in seconds. No downloads, no sign-ups, and your files stay in your browser.</p>
+    <div class="hero-actions">
+      <a href="#tools" class="button button-primary">Explore all tools <span aria-hidden="true">→</span></a>
+      <a href="/about/" class="button button-secondary">How it works</a>
+    </div>
+    <ul class="hero-benefits" aria-label="Service benefits">
+      <li><span aria-hidden="true">✓</span> Free to use</li>
+      <li><span aria-hidden="true">✓</span> Private by default</li>
+      <li><span aria-hidden="true">✓</span> No installation</li>
+    </ul>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="tool-window">
+      <div class="window-bar"><span></span><span></span><span></span></div>
+      <div class="upload-area">
+        <div class="upload-icon">↑</div>
+        <strong>Drop your file here</strong>
+        <small>or choose from your device</small>
+        <div class="fake-button">Choose file</div>
+      </div>
+      <div class="window-footer"><span>Ready</span><span>100% browser-based</span></div>
+    </div>
+  </div>
 </section>
 
-<section class="home-content" aria-labelledby="workflow-heading">
-
-  <h2 id="workflow-heading">Streamline Your Digital Workflow</h2>
-
-  <p>
-    Whether you are optimizing web graphics, trimming video clips for social media, or combining business documents, our browser-based utilities help you get the job done quickly and securely.
-  </p>
-
+<section class="trust-strip" aria-label="Key features">
+  <div><span class="trust-icon">◎</span><p><strong>Privacy focused</strong><small>Files stay on your device</small></p></div>
+  <div><span class="trust-icon">⚡</span><p><strong>Fast processing</strong><small>Results in seconds</small></p></div>
+  <div><span class="trust-icon">∞</span><p><strong>Easy to use</strong><small>No complicated software</small></p></div>
 </section>
 
-<section class="featured-section" aria-labelledby="tools-heading">
-
-  <h2 id="tools-heading">Featured Online Media &amp; Document Tools</h2>
-
-  <div class="featured-grid">
-
-    <article class="featured-card">
-      <h3>Online Image Editor &amp; Converter</h3>
-      <p>Resize, crop, compress, and convert JPG, PNG, and WebP images without losing quality.</p>
-      <a href="/image-tools/" aria-label="Explore online image editing and conversion tools">Explore Image Tools</a>
-    </article>
-
-    <article class="featured-card">
-      <h3>Browser-Based Video Editor &amp; Trimmer</h3>
-      <p>Cut, clip, apply filters, and convert video formats effortlessly right from your browser.</p>
-      <a href="/video-tools/" aria-label="Explore online video editing and clipping tools">Explore Video Tools</a>
-    </article>
-
-    <article class="featured-card">
-      <h3>All-in-One PDF Merger &amp; Creator</h3>
-      <p>Scan, create, edit, compress, and merge PDF documents securely in seconds.</p>
-      <a href="/pdf-tools/" aria-label="Explore online PDF merging and editing tools">Explore PDF Tools</a>
-    </article>
-
+<section class="featured-section" id="tools" aria-labelledby="tools-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow"><span></span> Popular tools</p>
+      <h2 id="tools-heading">Everything you need, in one place</h2>
+    </div>
+    <a href="/all-tools/" class="text-link">View all tools <span aria-hidden="true">→</span></a>
   </div>
 
+  <div class="featured-grid">
+    <article class="featured-card image-card">
+      <div class="card-icon" aria-hidden="true">▧</div>
+      <p class="card-category">Image tools</p>
+      <h3>Perfect every picture</h3>
+      <p>Resize, crop, compress, and convert images without sacrificing quality.</p>
+      <ul>
+        <li><a href="/image-tools/">Image converter</a></li>
+        <li><a href="/image-tools/">Image compressor</a></li>
+        <li><a href="/image-tools/">Resize & crop</a></li>
+      </ul>
+      <a class="card-link" href="/image-tools/">Open image tools <span aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="featured-card video-card">
+      <div class="card-icon" aria-hidden="true">▶</div>
+      <p class="card-category">Video tools</p>
+      <h3>Make videos work for you</h3>
+      <p>Trim clips, change formats, reduce file size, and add simple effects.</p>
+      <ul>
+        <li><a href="/video-tools/">Video trimmer</a></li>
+        <li><a href="/video-tools/">Video converter</a></li>
+        <li><a href="/video-tools/">Video compressor</a></li>
+      </ul>
+      <a class="card-link" href="/video-tools/">Open video tools <span aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="featured-card pdf-card">
+      <div class="card-icon" aria-hidden="true">PDF</div>
+      <p class="card-category">PDF tools</p>
+      <h3>Tidy up documents</h3>
+      <p>Merge, split, compress, and prepare PDF documents in a few clicks.</p>
+      <ul>
+        <li><a href="/pdf-tools/">Merge PDF</a></li>
+        <li><a href="/pdf-tools/">Split PDF</a></li>
+        <li><a href="/pdf-tools/">Compress PDF</a></li>
+      </ul>
+      <a class="card-link" href="/pdf-tools/">Open PDF tools <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</section>
+
+<section class="cta-section" aria-labelledby="cta-heading">
+  <div>
+    <p class="eyebrow light"><span></span> Ready when you are</p>
+    <h2 id="cta-heading">The right tool is a click away</h2>
+  </div>
+  <a href="#tools" class="button cta-button">Choose a tool <span aria-hidden="true">→</span></a>
 </section>
