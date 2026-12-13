@@ -95,6 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const ready = selectedFiles.length > 0;
+    dropzone.hidden = ready;
     actionButton.disabled = !ready;
     summary.hidden = !ready;
     summaryValue.textContent = selectedFiles.length;

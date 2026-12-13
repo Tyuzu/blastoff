@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const fileName = document.getElementById("image-file-name");
   const fileDetails = document.getElementById("image-file-details");
   const removeButton = document.getElementById("image-remove-button");
+  const fullscreenButton = document.getElementById("image-fullscreen-button");
   const downloadButton = document.getElementById("image-download-button");
   const downloadLabel = document.getElementById("download-button-label");
   const status = document.getElementById("image-status");
@@ -101,6 +102,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   input.addEventListener("change", () => loadFile(input.files[0]));
   removeButton.addEventListener("click", clearImage);
+
+  fullscreenButton?.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (previewCard.requestFullscreen) {
+        await previewCard.requestFullscreen();
+      }
+    } catch {
+      setStatus("Fullscreen is not available in this browser.");
+    }
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    const active = document.fullscreenElement === previewCard;
+    if (fullscreenButton) {
+      fullscreenButton.textContent = active ? "×" : "⛶";
+      fullscreenButton.title = active ? "Exit fullscreen" : "View fullscreen";
+      fullscreenButton.setAttribute("aria-label", active ? "Exit fullscreen" : "View image fullscreen");
+    }
+  });
 
   ["dragenter", "dragover"].forEach(name => dropzone.addEventListener(name, event => {
     event.preventDefault();
@@ -276,6 +298,72 @@ document.addEventListener("DOMContentLoaded", () => {
       setStatus(error.message || "Unable to process this image.");
     } finally {
       downloadButton.disabled = false;
+    }
+  });
+
+  let isFullscreen = false;
+
+  function openFullscreen() {
+    if (previewCard.requestFullscreen) {
+      previewCard.requestFullscreen();
+    } else if (previewCard.mozRequestFullScreen) { // Firefox
+      previewCard.mozRequestFullScreen();
+    } else if (previewCard.webkitRequestFullscreen) { // Chrome, Safari and Opera
+      previewCard.webkitRequestFullscreen();
+    } else if (previewCard.msRequestFullscreen) { // IE/Edge
+      previewCard.msRequestFullscreen();
+    }
+    isFullscreen = true;
+    fullscreenButton.querySelector("svg").innerHTML = `
+      <symbol id="icon-exit-fullscreen" viewBox="0 0 24 24">
+        <path d="M9 3H4a1 1 0 0 0-1 1v5h2V5h5V3zm11 0h-5v2h4v4h2V4a1 1 0 0 0-1-1zM3 14v5a1 1 0 0 0 1 1h5v-2H4v-4H3zm18 0h-2v4h-4v2h5a1 1 0 0 0 1-1v-5z"/>
+      </symbol>
+      <svg class="icon" aria-hidden="true">
+        <use xlink:href="#icon-exit-fullscreen"></use>
+      </svg>
+    `;
+  }
+
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if (document.mozCancelFullScreen) { // Firefox
+      document.mozCancelFullScreen();
+    } else if (document.webkitExitFullscreen) { // Chrome, Safari and Opera
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) { // IE/Edge
+      document.msExitFullscreen();
+    }
+    isFullscreen = false;
+    fullscreenButton.querySelector("svg").innerHTML = `
+      <symbol id="icon-enter-fullscreen" viewBox="0 0 24 24">
+        <path d="M3 3v8h2V5h6V3H3zm18 0h-8v2h6v6h2V3zM3 13h8v-2H3v8h2v-6H3zm18 0v8h-8v2h6a1 1 0 0 0 1-1v-8h-2z"/>
+      </symbol>
+      <svg class="icon" aria-hidden="true">
+        <use xlink:href="#icon-enter-fullscreen"></use>
+      </svg>
+    `;
+  }
+
+  fullscreenButton.addEventListener("click", () => {
+    if (isFullscreen) {
+      closeFullscreen();
+    } else {
+      openFullscreen();
+    }
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) {
+      isFullscreen = false;
+      fullscreenButton.querySelector("svg").innerHTML = `
+        <symbol id="icon-enter-fullscreen" viewBox="0 0 24 24">
+          <path d="M3 3v8h2V5h6V3H3zm18 0h-8v2h6v6h2V3zM3 13h8v-2H3v8h2v-6H3zm18 0v8h-8v2h6a1 1 0 0 0 1-1v-8h-2z"/>
+        </symbol>
+        <svg class="icon" aria-hidden="true">
+          <use xlink:href="#icon-enter-fullscreen"></use>
+        </svg>
+      `;
     }
   });
 });

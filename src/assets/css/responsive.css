@@ -245,29 +245,57 @@
   }
 
   .hero {
-    padding: 28px 20px;
+    width: 100%;
+    gap: 24px;
+    border-radius: 14px;
+    padding: 30px 16px 16px;
   }
 
   .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-benefits {
+    gap: 10px 14px;
+  }
+
+  .tool-window {
+    border-radius: 12px;
+  }
+
+  .upload-area {
+    min-height: 190px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading .text-link {
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  .section-heading h2 {
     font-size: 26px;
   }
 
-  .page-content h2 {
-    font-size: 22px;
+  .cta-section {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .breadcrumbs {
-    padding: 12px 16px;
+  .cta-button {
+    width: 100%;
   }
-
-  .footer-inner {
-    padding: 35px 18px 18px;
-  }
-
-  .site-footer nav ul {
-    gap: 14px;
-  }
-
 }
 
 /* ========================================
@@ -283,12 +311,22 @@
 }
 
 @media (max-width: 768px) {
-  .home-page .site-container { padding: 12px 12px 0; }
+  .home-page .site-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 12px 0;
+  }
   .hero {
+    width: 100%;
     min-height: auto;
-    grid-template-columns: 1fr;
-    gap: 34px;
-    padding: 42px 24px 30px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 38px 20px 24px;
+  }
+  .hero-content,
+  .hero-visual {
+    min-width: 0;
+    width: 100%;
   }
   .hero h1 { font-size: 42px; }
   .hero-description { font-size: 16px; }
@@ -309,18 +347,59 @@
 }
 
 @media (max-width: 480px) {
-  .hero { border-radius: 14px; padding: 34px 18px 20px; }
-  .hero h1 { font-size: 36px; }
-  .hero-actions { flex-direction: column; }
-  .hero-actions .button { width: 100%; }
-  .hero-benefits { gap: 10px 14px; }
-  .tool-window { border-radius: 12px; }
-  .upload-area { min-height: 220px; }
-  .section-heading { display: block; }
-  .section-heading .text-link { display: inline-block; margin-top: 10px; }
-  .section-heading h2 { font-size: 26px; }
-  .cta-section { align-items: flex-start; flex-direction: column; }
-  .cta-button { width: 100%; }
+  .home-page .site-container {
+    padding-inline: 10px;
+  }
+
+  .hero {
+    width: 100%;
+    min-width: 0;
+    gap: 22px;
+    border-radius: 14px;
+    padding: 30px 16px 16px;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    margin-bottom: 14px;
+    font-size: 34px;
+    line-height: 1.08;
+  }
+
+  .hero-description {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-benefits {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .hero-benefits li {
+    white-space: normal;
+  }
+
+  .hero-visual {
+    transform: none;
+  }
+
+  .tool-window {
+    width: 100%;
+    border-radius: 12px;
+  }
 }
 
 /* ========================================
@@ -328,32 +407,125 @@
 ======================================== */
 
 @media (max-width: 900px) {
-  .image-workspace { grid-template-columns: 1fr; }
-  .image-dropzone, .image-preview-card { min-height: 360px; }
-  .image-preview-stage { min-height: 290px; }
+  .image-tool-shell {
+    width: 100%;
+  }
+
+  .image-tool-heading {
+    margin-bottom: 14px;
+  }
+
+  .image-tool-heading h2 {
+    font-size: 28px;
+  }
+
+  .image-tool-heading p {
+    font-size: 14px;
+  }
+
+  .image-tool-tabs {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .image-tool-tab {
+    min-width: 0;
+    padding-inline: 6px;
+  }
+
+  .image-dropzone,
+  .image-preview-card {
+    min-height: 300px;
+  }
+
+  .image-preview-stage {
+    min-height: 230px;
+  }
+
+  .image-controls-column {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
-  .hero { border-radius: 14px; padding: 34px 18px 20px; }
-  .hero h1 { font-size: 36px; }
-  .hero-actions { flex-direction: column; }
-  .hero-actions .button { width: 100%; }
-  .hero-benefits { gap: 10px 14px; }
-  .tool-window { border-radius: 12px; }
-  .upload-area { min-height: 220px; }
-  .section-heading { display: block; }
-  .section-heading .text-link { display: inline-block; margin-top: 10px; }
-  .section-heading h2 { font-size: 26px; }
-  .cta-section { align-items: flex-start; flex-direction: column; }
-  .cta-button { width: 100%; }
-  .image-tool-heading h2 { font-size: 28px; }
-  .image-tool-tabs { overflow-x: auto; }
-  .image-tool-tab { flex: 0 0 auto; min-width: 82px; }
-  .image-dropzone { min-height: 330px; }
-  .image-preview-card { min-height: 330px; }
-  .image-preview-stage { min-height: 260px; }
-  .image-controls-column { padding: 16px; }
-  .dimension-fields { grid-template-columns: 1fr; }
+  .page-header {
+    margin-bottom: 18px;
+  }
+
+  .page-header h1 {
+    font-size: 26px;
+  }
+
+  .image-tool-heading h2 {
+    font-size: 24px;
+  }
+
+  .image-tool-heading p {
+    font-size: 14px;
+  }
+
+  .image-tool-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .image-tool-tab {
+    width: 100%;
+    min-height: 40px;
+    font-size: 12px;
+  }
+
+  .image-dropzone {
+    min-height: 260px;
+  }
+
+  .image-drop-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .image-dropzone small {
+    max-width: 250px;
+  }
+
+  .image-preview-card {
+    min-height: 290px;
+  }
+
+  .image-preview-heading {
+    min-height: 58px;
+    padding: 8px 10px;
+  }
+
+  .image-preview-heading strong {
+    max-width: 150px;
+  }
+
+  .image-preview-actions {
+    flex: 0 0 auto;
+  }
+
+  .image-preview-stage {
+    min-height: 230px;
+    padding: 10px;
+  }
+
+  .image-preview-stage img {
+    max-height: 210px;
+  }
+
+  .image-fullscreen-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .image-remove-button {
+    height: 34px;
+  }
+
+  .image-controls-column {
+    padding: 14px;
+  }
 }
 
 /* ========================================
@@ -374,7 +546,6 @@
   .video-preview-card { min-height: 330px; }
   .video-preview-stage { min-height: 260px; }
   .video-controls-column { padding: 16px; }
-  .time-fields { grid-template-columns: 1fr; }
 }
 
 /* ========================================
@@ -430,4 +601,108 @@
     height: 38px;
     padding: 0;
   }
+}
+
+/* ========================================
+   COMPACT MOBILE HERO
+======================================== */
+
+@media (max-width: 480px) {
+  .hero h1 {
+    margin-bottom: 14px;
+    font-size: 34px;
+    line-height: 1.08;
+  }
+  .hero-description {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .hero-actions { flex-direction: column; gap: 10px; margin-bottom: 18px; }
+}
+
+@media (max-width: 900px) {
+  .image-workspace,
+  .video-workspace,
+  .pdf-workspace {
+    display: contents !important;
+  }
+
+  .image-upload-column,
+  .video-preview-column,
+  .pdf-upload-column {
+    order: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .image-tool-tabs,
+  .video-tool-tabs,
+  .pdf-tool-tabs {
+    order: 2 !important;
+  }
+
+  .image-controls-column,
+  .video-controls-column,
+  .pdf-controls-column {
+    order: 3 !important;
+    width: 100% !important;
+  }
+
+  .image-dropzone,
+  .image-preview-card,
+  .video-dropzone,
+  .video-preview-card,
+  .pdf-dropzone {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .image-tool-shell,
+  .video-tool-shell,
+  .pdf-tool-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .image-tool-shell {
+    grid-template-areas:
+      "heading"
+      "upload"
+      "tabs"
+      "controls";
+  }
+
+  .video-tool-shell {
+    grid-template-areas:
+      "heading"
+      "upload"
+      "tabs"
+      "controls";
+  }
+
+  .pdf-tool-shell {
+    grid-template-areas:
+      "heading"
+      "upload"
+      "tabs"
+      "controls";
+  }
+
+  .image-tool-heading,
+  .video-tool-heading,
+  .pdf-tool-heading { grid-area: heading; }
+
+  .image-upload-column,
+  .video-preview-column,
+  .pdf-upload-column { grid-area: upload; }
+
+  .image-tool-tabs,
+  .video-tool-tabs,
+  .pdf-tool-tabs { grid-area: tabs; }
+
+  .image-controls-column,
+  .video-controls-column,
+  .pdf-controls-column { grid-area: controls; }
 }

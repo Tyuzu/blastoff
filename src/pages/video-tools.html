@@ -34,7 +34,12 @@ permalink: /video-tools/
             <strong id="video-file-name">Video</strong>
             <small id="video-file-details">0:00 · 0 MB</small>
           </div>
-          <button type="button" class="video-remove-button" id="video-remove-button" data-i18n="video.remove">Remove</button>
+          <div class="video-preview-actions">
+            <button type="button" class="video-fullscreen-button" id="video-fullscreen-button" aria-label="View video fullscreen" title="View fullscreen">
+              ⛶
+            </button>
+            <button type="button" class="video-remove-button" id="video-remove-button" data-i18n="video.remove">Remove</button>
+          </div>
         </div>
         <div class="video-preview-stage">
           <video id="video-preview" controls playsinline></video>

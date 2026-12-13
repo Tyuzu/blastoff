@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const fileName = document.getElementById("video-file-name");
   const fileDetails = document.getElementById("video-file-details");
   const removeButton = document.getElementById("video-remove-button");
+  const fullscreenButton = document.getElementById("video-fullscreen-button");
   const exportButton = document.getElementById("video-export-button");
   const exportLabel = document.getElementById("video-export-label");
   const status = document.getElementById("video-status");
@@ -105,6 +106,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   input.addEventListener("change", () => loadFile(input.files[0]));
   removeButton.addEventListener("click", clearVideo);
+
+  fullscreenButton?.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (previewCard.requestFullscreen) {
+        await previewCard.requestFullscreen();
+      }
+    } catch {
+      setStatus("Fullscreen is not available in this browser.");
+    }
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    const active = document.fullscreenElement === previewCard;
+    if (fullscreenButton) {
+      fullscreenButton.textContent = active ? "×" : "⛶";
+      fullscreenButton.title = active ? "Exit fullscreen" : "View fullscreen";
+      fullscreenButton.setAttribute("aria-label", active ? "Exit fullscreen" : "View video fullscreen");
+    }
+  });
 
   ["dragenter", "dragover"].forEach(name => dropzone.addEventListener(name, event => {
     event.preventDefault();
@@ -295,5 +317,26 @@ document.addEventListener("DOMContentLoaded", () => {
       preview.currentTime = 0;
       exportButton.disabled = false;
     }
+  });
+
+  let isFullscreen = false;
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else {
+      previewCard.requestFullscreen().catch(err => {
+        console.error("Error attempting to enable fullscreen mode:", err);
+      });
+    }
+  }
+
+  fullscreenButton.addEventListener("click", () => {
+    isFullscreen = !isFullscreen;
+    toggleFullscreen();
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    isFullscreen = !!document.fullscreenElement;
+    fullscreenButton.classList.toggle("active", isFullscreen);
   });
 });
