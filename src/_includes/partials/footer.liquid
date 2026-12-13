@@ -1,14 +1,13 @@
-
 <footer class="site-footer">
 
   <div class="footer-inner">
 
     <div class="footer-branding">
       <h2>{{ site.name }}</h2>
-      <p>{{ site.description }}</p>
+      <p data-i18n="footer.description">{{ site.description }}</p>
     </div>
 
-    <nav aria-label="Footer navigation">
+    <nav aria-label="Footer navigation" data-i18n-aria-label="footer.navigation">
 
       <ul>
 
@@ -31,7 +30,7 @@
       <p>
         &copy; {{ "now" | date: "%Y" }}
         {{ site.name }}.
-        All rights reserved.
+        <span data-i18n="footer.copyright">All rights reserved.</span>
       </p>
 
     </div>

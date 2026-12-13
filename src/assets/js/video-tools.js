@@ -36,6 +36,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function setStatus(message) {
+    const i18n = window.PixelPilotI18n;
+    if (i18n) {
+      const translations = {
+        "Please choose a valid video file.": "video.invalid",
+        "Video ready. Choose an editing option, then export.": "video.ready",
+        "Select a video to begin.": "video.status",
+        "Processing video… Keep this tab open.": "video.processing",
+        "Unable to process this video.": "video.unable"
+      };
+      const key = translations[message];
+      if (key) message = i18n.t(key);
+    }
     status.textContent = message;
   }
 
@@ -117,11 +129,12 @@ document.addEventListener("DOMContentLoaded", () => {
         panel.hidden = !selected;
         panel.classList.toggle("active", selected);
       });
+      const i18n = window.PixelPilotI18n;
       const labels = {
-        trim: "Export trimmed video",
-        compress: "Export compressed video",
-        convert: "Convert to WebM",
-        mute: "Export video without audio"
+        trim: i18n ? i18n.t("video.exportTrim") : "Export trimmed video",
+        compress: i18n ? i18n.t("video.compress") : "Export compressed video",
+        convert: i18n ? i18n.t("video.convert") : "Convert to WebM",
+        mute: i18n ? i18n.t("video.mute") : "Export video without audio"
       };
       exportLabel.textContent = labels[activeTool];
     });
@@ -271,7 +284,9 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
 
       preview.muted = false;
-      setStatus(`Done — exported ${formatBytes(blob.size)} WebM video.`);
+      setStatus(window.PixelPilotI18n
+        ? window.PixelPilotI18n.t("video.done", { size: formatBytes(blob.size) })
+        : `Done — exported ${formatBytes(blob.size)} WebM video.`);
     } catch (error) {
       preview.muted = false;
       setStatus(error.message || "Unable to process this video.");

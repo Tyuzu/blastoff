@@ -7,16 +7,15 @@ permalink: /image-tools/
 
 <section class="image-tool-shell" aria-labelledby="image-tools-heading">
   <div class="image-tool-heading">
-    <p class="eyebrow"><span></span> Browser image studio</p>
-    <h2 id="image-tools-heading">Edit your image</h2>
-    <p>Resize, compress, convert, and enhance your image locally in your browser.</p>
+    <h2 id="image-tools-heading" data-i18n="image.heading">Edit your image</h2>
+    <p data-i18n="image.description">Resize, compress, convert, and enhance your image locally in your browser.</p>
   </div>
 
   <div class="image-tool-tabs" role="tablist" aria-label="Image tools">
-    <button type="button" role="tab" aria-selected="true" aria-controls="resize-panel" id="resize-tab" class="image-tool-tab active" data-tool="resize">Resize</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="compress-panel" id="compress-tab" class="image-tool-tab" data-tool="compress">Compress</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="convert-panel" id="convert-tab" class="image-tool-tab" data-tool="convert">Convert</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="effects-panel" id="effects-tab" class="image-tool-tab" data-tool="effects">Filters</button>
+    <button type="button" role="tab" aria-selected="true" aria-controls="resize-panel" id="resize-tab" class="image-tool-tab active" data-tool="resize" data-i18n="image.resize">Resize</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="compress-panel" id="compress-tab" class="image-tool-tab" data-tool="compress" data-i18n="image.compress">Compress</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="convert-panel" id="convert-tab" class="image-tool-tab" data-tool="convert" data-i18n="image.convert">Convert</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="effects-panel" id="effects-tab" class="image-tool-tab" data-tool="effects" data-i18n="image.filters">Filters</button>
   </div>
 
   <div class="image-workspace">
@@ -24,9 +23,9 @@ permalink: /image-tools/
       <label class="image-dropzone" id="image-dropzone" for="image-file-input">
         <input id="image-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp">
         <span class="image-drop-icon" aria-hidden="true">↑</span>
-        <strong>Drop an image here</strong>
+        <strong data-i18n="image.drop">Drop an image here</strong>
         <small>or click to browse · JPG, PNG, WebP, GIF, BMP</small>
-        <span class="image-browse-button">Choose image</span>
+        <span class="image-browse-button" data-i18n="image.choose">Choose image</span>
       </label>
 
       <div class="image-preview-card" id="image-preview-card" hidden>
@@ -35,7 +34,7 @@ permalink: /image-tools/
             <strong id="image-file-name">Image</strong>
             <small id="image-file-details">0 × 0 · 0 KB</small>
           </div>
-          <button type="button" class="image-remove-button" id="image-remove-button">Remove</button>
+          <button type="button" class="image-remove-button" id="image-remove-button" data-i18n="image.remove">Remove</button>
         </div>
         <div class="image-preview-stage">
           <img id="image-preview" alt="Selected image preview">
@@ -99,7 +98,7 @@ permalink: /image-tools/
         <span id="download-button-label">Download resized image</span>
         <span aria-hidden="true">↓</span>
       </button>
-      <p class="image-status" id="image-status" aria-live="polite">Select an image to begin.</p>
+      <p class="image-status" id="image-status" aria-live="polite" data-i18n="image.status">Select an image to begin.</p>
     </div>
   </div>
 </section>

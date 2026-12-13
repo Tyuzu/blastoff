@@ -1,4 +1,3 @@
-
 <header class="site-header">
 
   <div class="header-inner">
@@ -8,29 +7,29 @@
         {{ site.name }}
       </a>
 
-      <p class="site-tagline">
+      <p class="site-tagline" data-i18n="header.tagline">
         {{ site.tagline }}
       </p>
     </div>
 
     <div class="header-actions">
 
-      <form action="/search/" method="get" role="search">
-        <input
-          type="search"
-          name="q"
-          placeholder="Search website..."
-          aria-label="Search website">
-
-        <button type="submit">
-          Search
-        </button>
-      </form>
+      <label class="language-picker">
+        <span class="sr-only" data-i18n="language.label">Language</span>
+        <select data-language-select aria-label="Language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </label>
 
       <button
         type="button"
         class="menu-toggle"
         aria-label="Open navigation"
+        data-i18n-aria-label="nav.open"
         aria-expanded="false"
         aria-controls="primary-navigation">
         ☰

@@ -29,7 +29,7 @@
           href="{{ item.url }}"
           {% if isCurrent %}aria-current="page"{% endif %}
           {% if item.titleAttr %}title="{{ item.titleAttr }}"{% endif %}>
-          {{ item.title }}
+          {%- if item.url == '/' -%}<span data-i18n="nav.home">{{ item.title }}</span>{%- elsif item.url == '/image-tools/' -%}<span data-i18n="nav.image">{{ item.title }}</span>{%- elsif item.url == '/video-tools/' -%}<span data-i18n="nav.video">{{ item.title }}</span>{%- elsif item.url == '/pdf-tools/' -%}<span data-i18n="nav.pdf">{{ item.title }}</span>{%- elsif item.url == '/all-tools/' -%}<span data-i18n="nav.all">{{ item.title }}</span>{%- else -%}{{ item.title }}{%- endif -%}
         </a>
 
         {%- if item.children -%}

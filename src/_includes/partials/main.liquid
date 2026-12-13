@@ -1,14 +1,14 @@
-
 <main id="main-content" class="site-main">
 
   {% if showPageTitle != false %}
 
     <header class="page-header">
 
-      <h1>{{ title }}</h1>
+      {%- if page.url == '/image-tools/' -%}{%- assign titleKey = 'tools.image.title' -%}{%- assign descriptionKey = 'tools.image.description' -%}{%- elsif page.url == '/video-tools/' -%}{%- assign titleKey = 'tools.video.title' -%}{%- assign descriptionKey = 'tools.video.description' -%}{%- elsif page.url == '/pdf-tools/' -%}{%- assign titleKey = 'tools.pdf.title' -%}{%- assign descriptionKey = 'tools.pdf.description' -%}{%- endif -%}
+      <h1{% if titleKey %} data-i18n="{{ titleKey }}"{% endif %}>{{ title }}</h1>
 
       {% if description %}
-        <p>{{ description }}</p>
+        <p{% if descriptionKey %} data-i18n="{{ descriptionKey }}"{% endif %}>{{ description }}</p>
       {% endif %}
 
     </header>

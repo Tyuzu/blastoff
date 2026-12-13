@@ -7,16 +7,15 @@ permalink: /pdf-tools/
 
 <section class="pdf-tool-shell" aria-labelledby="pdf-tools-heading">
   <div class="pdf-tool-heading">
-    <p class="eyebrow"><span></span> Browser PDF studio</p>
-    <h2 id="pdf-tools-heading">Work with PDF files</h2>
-    <p>Merge, split, optimize, or create PDFs locally in your browser.</p>
+    <h2 id="pdf-tools-heading" data-i18n="pdf.heading">Work with PDF files</h2>
+    <p data-i18n="pdf.description">Merge, split, optimize, or create PDFs locally in your browser.</p>
   </div>
 
   <div class="pdf-tool-tabs" role="tablist" aria-label="PDF tools">
-    <button type="button" role="tab" aria-selected="true" class="pdf-tool-tab active" data-tool="merge">Merge</button>
-    <button type="button" role="tab" aria-selected="false" class="pdf-tool-tab" data-tool="split">Split</button>
-    <button type="button" role="tab" aria-selected="false" class="pdf-tool-tab" data-tool="optimize">Optimize</button>
-    <button type="button" role="tab" aria-selected="false" class="pdf-tool-tab" data-tool="images">Images to PDF</button>
+    <button type="button" role="tab" aria-selected="true" class="pdf-tool-tab active" data-tool="merge" data-i18n="pdf.merge">Merge</button>
+    <button type="button" role="tab" aria-selected="false" class="pdf-tool-tab" data-tool="split" data-i18n="pdf.split">Split</button>
+    <button type="button" role="tab" aria-selected="false" class="pdf-tool-tab" data-tool="optimize" data-i18n="pdf.optimize">Optimize</button>
+    <button type="button" role="tab" aria-selected="false" class="pdf-tool-tab" data-tool="images" data-i18n="pdf.images">Images to PDF</button>
   </div>
 
   <div class="pdf-workspace">
@@ -24,9 +23,9 @@ permalink: /pdf-tools/
       <label class="pdf-dropzone" id="pdf-dropzone" for="pdf-file-input">
         <input id="pdf-file-input" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple>
         <span class="pdf-drop-icon" aria-hidden="true">PDF</span>
-        <strong id="pdf-drop-title">Drop PDF files here</strong>
+        <strong id="pdf-drop-title" data-i18n="pdf.drop">Drop PDF files here</strong>
         <small id="pdf-drop-help">PDF files · up to 50 MB each</small>
-        <span class="pdf-browse-button">Choose files</span>
+        <span class="pdf-browse-button" data-i18n="pdf.choose">Choose files</span>
       </label>
 
       <div class="pdf-file-list" id="pdf-file-list" aria-live="polite"></div>
@@ -72,7 +71,7 @@ permalink: /pdf-tools/
         <span id="pdf-action-label">Merge PDF files</span>
         <span aria-hidden="true">↓</span>
       </button>
-      <p class="pdf-status" id="pdf-status" aria-live="polite">Select PDF files to begin.</p>
+      <p class="pdf-status" id="pdf-status" aria-live="polite" data-i18n="pdf.status">Select PDF files to begin.</p>
     </div>
   </div>
 </section>

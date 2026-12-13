@@ -312,7 +312,7 @@ button:hover,
 .site-main {
   min-width: 0;
 
-  padding: 32px;
+  padding: 1rem;
 
   background: var(--surface);
 
@@ -334,7 +334,10 @@ button:hover,
 }
 
 .page-header p {
+  max-width: 720px;
   color: var(--text-light);
+  font-size: 17px;
+  line-height: 1.65;
 }
 
 /* ========================================
@@ -1223,3 +1226,39 @@ button:hover,
 .pdf-action-button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 12px 16px; border-radius: 9px; background: #dc2626; color: white; font-size: 14px; }
 .pdf-action-button:disabled { cursor: not-allowed; opacity: 0.45; }
 .pdf-status { min-height: 20px; margin: 9px 0 0; color: #94a3b8; font-size: 12px; text-align: center; }
+
+/* ========================================
+   LANGUAGE PICKER
+======================================== */
+
+.language-picker select {
+  height: 42px;
+  min-width: 116px;
+  padding: 8px 34px 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.language-picker select:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.18);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */

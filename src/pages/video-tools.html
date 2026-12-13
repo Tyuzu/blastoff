@@ -7,16 +7,15 @@ permalink: /video-tools/
 
 <section class="video-tool-shell" aria-labelledby="video-tools-heading">
   <div class="video-tool-heading">
-    <p class="eyebrow"><span></span> Browser video studio</p>
-    <h2 id="video-tools-heading">Edit your video</h2>
-    <p>Preview, trim, mute, and export video using your browser.</p>
+    <h2 id="video-tools-heading" data-i18n="video.heading">Edit your video</h2>
+    <p data-i18n="video.description">Preview, trim, mute, and export video using your browser.</p>
   </div>
 
   <div class="video-tool-tabs" role="tablist" aria-label="Video tools">
-    <button type="button" role="tab" aria-selected="true" class="video-tool-tab active" data-tool="trim">Trim</button>
-    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="compress">Compress</button>
-    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="convert">Convert</button>
-    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="mute">Mute</button>
+    <button type="button" role="tab" aria-selected="true" class="video-tool-tab active" data-tool="trim" data-i18n="video.trim">Trim</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="compress" data-i18n="video.compress">Compress</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="convert" data-i18n="video.convert">Convert</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="mute" data-i18n="video.mute">Mute</button>
   </div>
 
   <div class="video-workspace">
@@ -24,9 +23,9 @@ permalink: /video-tools/
       <label class="video-dropzone" id="video-dropzone" for="video-file-input">
         <input id="video-file-input" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime">
         <span class="video-drop-icon" aria-hidden="true">▶</span>
-        <strong>Drop a video here</strong>
+        <strong data-i18n="video.drop">Drop a video here</strong>
         <small>MP4, WebM, MOV, or OGG · up to 200 MB</small>
-        <span class="video-browse-button">Choose video</span>
+        <span class="video-browse-button" data-i18n="video.choose">Choose video</span>
       </label>
 
       <div class="video-preview-card" id="video-preview-card" hidden>
@@ -35,7 +34,7 @@ permalink: /video-tools/
             <strong id="video-file-name">Video</strong>
             <small id="video-file-details">0:00 · 0 MB</small>
           </div>
-          <button type="button" class="video-remove-button" id="video-remove-button">Remove</button>
+          <button type="button" class="video-remove-button" id="video-remove-button" data-i18n="video.remove">Remove</button>
         </div>
         <div class="video-preview-stage">
           <video id="video-preview" controls playsinline></video>
@@ -45,13 +44,13 @@ permalink: /video-tools/
 
     <div class="video-controls-column">
       <div class="video-panel active" id="trim-panel">
-        <h3>Trim video</h3>
-        <p>Select the section to keep.</p>
+        <h3 data-i18n="video.trimTitle">Trim video</h3>
+        <p data-i18n="video.trimDescription">Select the section to keep.</p>
         <div class="time-fields">
-          <label>Start <span><input id="trim-start" type="number" min="0" step="0.1" value="0"> sec</span></label>
-          <label>End <span><input id="trim-end" type="number" min="0" step="0.1" value="0"> sec</span></label>
+          <label><span data-i18n="video.start">Start</span> <span><input id="trim-start" type="number" min="0" step="0.1" value="0"> sec</span></label>
+          <label><span data-i18n="video.end">End</span> <span><input id="trim-end" type="number" min="0" step="0.1" value="0"> sec</span></label>
         </div>
-        <button type="button" class="preview-range-button" id="preview-range-button">Preview selected range</button>
+        <button type="button" class="preview-range-button" id="preview-range-button" data-i18n="video.previewRange">Preview selected range</button>
       </div>
 
       <div class="video-panel" id="compress-panel" hidden>
@@ -83,15 +82,15 @@ permalink: /video-tools/
       </div>
 
       <div class="video-output-summary" id="video-output-summary" hidden>
-        <span>Original file</span>
+        <span data-i18n="video.original">Original file</span>
         <strong id="video-original-size">—</strong>
       </div>
 
       <button type="button" class="video-export-button" id="video-export-button" disabled>
-        <span id="video-export-label">Export trimmed video</span>
+        <span id="video-export-label" data-i18n="video.exportTrim">Export trimmed video</span>
         <span aria-hidden="true">↓</span>
       </button>
-      <p class="video-status" id="video-status" aria-live="polite">Select a video to begin.</p>
+      <p class="video-status" id="video-status" aria-live="polite" data-i18n="video.status">Select a video to begin.</p>
     </div>
   </div>
 </section>
