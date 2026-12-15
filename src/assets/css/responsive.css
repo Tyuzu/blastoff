@@ -993,3 +993,190 @@
     padding-inline: 12px;
   }
 }
+
+/* ========================================
+   POLISHED PDF MOBILE OVERRIDES
+======================================== */
+
+@media (max-width: 768px) {
+  .page:has(.pdf-tool-shell) .site-main {
+    border: 0;
+  }
+
+  .page:has(.pdf-tool-shell) .page-header {
+    margin: 0;
+  }
+
+  .pdf-tool-heading {
+    padding: 2px 2px 14px;
+  }
+
+  .pdf-tool-heading h2 {
+    font-size: clamp(26px, 8vw, 32px);
+  }
+
+  .pdf-tool-heading p {
+    max-width: 560px;
+    font-size: 15px;
+  }
+
+  .pdf-tool-tabs {
+    position: relative;
+    top: auto;
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .pdf-tool-tab {
+    flex: 1 0 84px;
+    min-height: 42px;
+  }
+
+  .pdf-workspace {
+    width: 100%;
+  }
+
+  .pdf-dropzone {
+    min-height: 280px;
+    border-radius: 14px;
+  }
+
+  .pdf-dropzone::before {
+    inset: 10px;
+  }
+
+  .pdf-drop-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .pdf-controls-column {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .page:has(.pdf-tool-shell) .site-container {
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .page:has(.pdf-tool-shell) .page-header {
+    padding: 12px 4px 16px;
+  }
+
+  .page:has(.pdf-tool-shell) .page-header h1 {
+    font-size: 24px;
+  }
+
+  .page:has(.pdf-tool-shell) .page-header p {
+    font-size: 14px;
+  }
+
+  .pdf-tool-shell {
+    gap: 10px;
+  }
+
+  .pdf-tool-heading {
+    padding-inline: 2px;
+  }
+
+  .pdf-tool-heading h2 {
+    font-size: 26px;
+  }
+
+  .pdf-tool-heading p {
+    font-size: 14px;
+  }
+
+  .pdf-tool-tabs {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .pdf-tool-tab {
+    flex-basis: 78px;
+    min-width: 78px;
+    min-height: 40px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  .pdf-dropzone {
+    min-height: 236px;
+  }
+
+  .pdf-drop-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 12px;
+  }
+
+  .pdf-dropzone strong {
+    font-size: 17px;
+  }
+
+  .pdf-dropzone small {
+    margin-bottom: 14px;
+  }
+
+  .pdf-browse-button {
+    min-width: 132px;
+    min-height: 44px;
+  }
+
+  .pdf-file-item {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon info remove"
+      "icon order remove";
+    gap: 4px 8px;
+    min-height: 84px;
+  }
+
+  .pdf-file-icon {
+    grid-area: icon;
+    width: 44px;
+    height: 44px;
+  }
+
+  .pdf-file-info {
+    grid-area: info;
+  }
+
+  .pdf-file-order {
+    grid-area: order;
+  }
+
+  .pdf-remove-button {
+    grid-area: remove;
+    min-width: 34px;
+    width: 34px;
+    overflow: hidden;
+    padding: 0;
+    color: transparent;
+  }
+
+  .pdf-remove-button::after {
+    content: "×";
+    color: #dc2626;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .pdf-controls-column {
+    padding: 16px;
+  }
+
+  .pdf-panel h3 {
+    font-size: 19px;
+  }
+
+  .pdf-panel p {
+    font-size: 13px;
+  }
+
+  .pdf-action-button {
+    min-height: 48px;
+  }
+}
