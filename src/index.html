@@ -22,16 +22,17 @@ showPageTitle: false
       <li><span aria-hidden="true">✓</span> No installation</li>
     </ul>
   </div>
-  <div class="hero-visual" aria-hidden="true">
+  <div class="hero-visual">
     <div class="tool-window">
-      <div class="window-bar"><span></span><span></span><span></span></div>
-      <div class="upload-area">
-        <div class="upload-icon">↑</div>
-        <strong>Drop your file here</strong>
-        <small>or choose from your device</small>
-        <div class="fake-button">Choose file</div>
-      </div>
-      <div class="window-footer"><span>Ready</span><span>100% browser-based</span></div>
+      <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <label class="upload-area" id="hero-upload-area" for="hero-file-input">
+        <input class="hero-file-input" id="hero-file-input" type="file" accept="image/*,video/*,application/pdf" multiple>
+        <div class="upload-icon" aria-hidden="true">↑</div>
+        <strong id="hero-upload-title">Drop your file here</strong>
+        <small id="hero-upload-help">or choose from your device</small>
+        <span class="fake-button">Choose file</span>
+      </label>
+      <div class="window-footer"><span id="hero-upload-status" aria-live="polite">Ready</span><span>100% browser-based</span></div>
     </div>
   </div>
 </section>

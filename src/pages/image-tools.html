@@ -15,7 +15,12 @@ permalink: /image-tools/
     <button type="button" role="tab" aria-selected="true" aria-controls="resize-panel" id="resize-tab" class="image-tool-tab active" data-tool="resize" data-i18n="image.resize">Resize</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="compress-panel" id="compress-tab" class="image-tool-tab" data-tool="compress" data-i18n="image.compress">Compress</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="convert-panel" id="convert-tab" class="image-tool-tab" data-tool="convert" data-i18n="image.convert">Convert</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="effects-panel" id="effects-tab" class="image-tool-tab" data-tool="effects" data-i18n="image.filters">Filters</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="adjust-panel" id="adjust-tab" class="image-tool-tab" data-tool="adjust">Adjust</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tone-panel" id="tone-tab" class="image-tool-tab" data-tool="tone">Tone</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="effects-panel" id="effects-tab" class="image-tool-tab" data-tool="effects" data-i18n="image.filters">Effects</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="presets-panel" id="presets-tab" class="image-tool-tab" data-tool="presets">Presets</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="crop-panel" id="crop-tab" class="image-tool-tab" data-tool="crop">Crop</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="rotate-panel" id="rotate-tab" class="image-tool-tab" data-tool="rotate">Rotate</button>
   </div>
 
   <div class="image-workspace">
@@ -85,13 +90,86 @@ permalink: /image-tools/
         </label>
       </div>
 
+      <div class="tool-panel" id="adjust-panel" role="tabpanel" aria-labelledby="adjust-tab" hidden>
+        <h3>Adjust image</h3>
+        <p>Fine-tune light, color, detail, and texture.</p>
+        <label>Exposure <span class="filter-value" id="exposure-value">0</span><input id="exposure-range" type="range" min="-100" max="100" value="0"></label>
+        <label>Saturation <span class="filter-value" id="saturation-value">100%</span><input id="saturation-range" type="range" min="0" max="200" value="100"></label>
+        <label>Hue <span class="filter-value" id="hue-value">0°</span><input id="hue-range" type="range" min="-180" max="180" value="0"></label>
+        <label>Sharpen <span class="filter-value" id="sharpen-value">0</span><input id="sharpen-range" type="range" min="0" max="100" value="0"></label>
+        <label>Blur <span class="filter-value" id="blur-value">0px</span><input id="blur-range" type="range" min="0" max="20" value="0"></label>
+        <button type="button" class="image-reset-button" id="reset-adjustments-button">Reset adjustments</button>
+      </div>
+
+      <div class="tool-panel" id="tone-panel" role="tabpanel" aria-labelledby="tone-tab" hidden>
+        <h3>Tone &amp; color</h3>
+        <p>Shape highlights, shadows, warmth, and tint.</p>
+        <label>Highlights <span class="filter-value" id="highlights-value">0</span><input id="highlights-range" type="range" min="-100" max="100" value="0"></label>
+        <label>Shadows <span class="filter-value" id="shadows-value">0</span><input id="shadows-range" type="range" min="-100" max="100" value="0"></label>
+        <label>Whites <span class="filter-value" id="whites-value">0</span><input id="whites-range" type="range" min="-100" max="100" value="0"></label>
+        <label>Blacks <span class="filter-value" id="blacks-value">0</span><input id="blacks-range" type="range" min="-100" max="100" value="0"></label>
+        <label>Warmth <span class="filter-value" id="warmth-value">0</span><input id="warmth-range" type="range" min="-100" max="100" value="0"></label>
+        <label>Tint <span class="filter-value" id="tint-value">0</span><input id="tint-range" type="range" min="-100" max="100" value="0"></label>
+      </div>
+
       <div class="tool-panel" id="effects-panel" role="tabpanel" aria-labelledby="effects-tab" hidden>
-        <h3>Apply filter</h3>
-        <p>Fine-tune the image appearance before downloading.</p>
+        <h3>Creative effects</h3>
+        <p>Add film, glow, vignette, and dramatic finishes.</p>
         <label>Brightness <span class="filter-value" id="brightness-value">100%</span><input id="brightness-range" type="range" min="0" max="200" value="100"></label>
         <label>Contrast <span class="filter-value" id="contrast-value">100%</span><input id="contrast-range" type="range" min="0" max="200" value="100"></label>
+        <label>Vignette <span class="filter-value" id="vignette-value">0%</span><input id="vignette-range" type="range" min="0" max="100" value="0"></label>
+        <label>Fade <span class="filter-value" id="fade-value">0%</span><input id="fade-range" type="range" min="0" max="100" value="0"></label>
+        <label>Film grain <span class="filter-value" id="grain-value">0%</span><input id="grain-range" type="range" min="0" max="100" value="0"></label>
+        <label>Glow <span class="filter-value" id="glow-value">0%</span><input id="glow-range" type="range" min="0" max="100" value="0"></label>
         <label class="image-check-row"><input id="grayscale-check" type="checkbox"> Grayscale</label>
         <label class="image-check-row"><input id="sepia-check" type="checkbox"> Sepia</label>
+        <label class="image-check-row"><input id="invert-check" type="checkbox"> Invert colors</label>
+        <label class="image-check-row"><input id="posterize-check" type="checkbox"> Posterize</label>
+        <button type="button" class="image-reset-button" id="reset-effects-button">Reset effects</button>
+      </div>
+
+      <div class="tool-panel" id="presets-panel" role="tabpanel" aria-labelledby="presets-tab" hidden>
+        <h3>Filter presets</h3>
+        <p>One-click looks that combine multiple adjustments.</p>
+        <div class="filter-preset-grid">
+          <button type="button" class="filter-preset" data-preset="original">Original</button>
+          <button type="button" class="filter-preset" data-preset="vivid">Vivid</button>
+          <button type="button" class="filter-preset" data-preset="cinematic">Cinematic</button>
+          <button type="button" class="filter-preset" data-preset="vintage">Vintage</button>
+          <button type="button" class="filter-preset" data-preset="warm">Warm</button>
+          <button type="button" class="filter-preset" data-preset="cool">Cool</button>
+          <button type="button" class="filter-preset" data-preset="bright">Bright</button>
+          <button type="button" class="filter-preset" data-preset="moody">Moody</button>
+          <button type="button" class="filter-preset" data-preset="matte">Matte</button>
+          <button type="button" class="filter-preset" data-preset="mono">Mono</button>
+          <button type="button" class="filter-preset" data-preset="sepia">Sepia</button>
+          <button type="button" class="filter-preset" data-preset="fade">Faded</button>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="crop-panel" role="tabpanel" aria-labelledby="crop-tab" hidden>
+        <h3>Crop image</h3>
+        <p>Choose a common frame, then export the selected proportions.</p>
+        <div class="crop-ratio-grid">
+          <button type="button" class="image-action-button crop-ratio active" data-ratio="free">Free</button>
+          <button type="button" class="image-action-button crop-ratio" data-ratio="1">1:1</button>
+          <button type="button" class="image-action-button crop-ratio" data-ratio="1.333333">4:3</button>
+          <button type="button" class="image-action-button crop-ratio" data-ratio="1.777778">16:9</button>
+          <button type="button" class="image-action-button crop-ratio" data-ratio="0.75">3:4</button>
+          <button type="button" class="image-action-button crop-ratio" data-ratio="0.5625">9:16</button>
+        </div>
+        <button type="button" class="image-reset-button" id="reset-crop-button">Reset crop</button>
+      </div>
+
+      <div class="tool-panel" id="rotate-panel" role="tabpanel" aria-labelledby="rotate-tab" hidden>
+        <h3>Rotate image</h3>
+        <p>Rotate or flip the image before downloading.</p>
+        <div class="crop-ratio-grid">
+          <button type="button" class="image-action-button" id="rotate-left-button">Rotate left</button>
+          <button type="button" class="image-action-button" id="rotate-right-button">Rotate right</button>
+          <button type="button" class="image-action-button" id="flip-horizontal-button">Flip horizontal</button>
+          <button type="button" class="image-action-button" id="flip-vertical-button">Flip vertical</button>
+        </div>
       </div>
 
       <div class="output-summary" id="output-summary" hidden>

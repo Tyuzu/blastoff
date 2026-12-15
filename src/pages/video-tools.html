@@ -16,6 +16,11 @@ permalink: /video-tools/
     <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="compress" data-i18n="video.compress">Compress</button>
     <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="convert" data-i18n="video.convert">Convert</button>
     <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="mute" data-i18n="video.mute">Mute</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="adjust" data-i18n="video.adjust">Adjust</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="rotate" data-i18n="video.rotate">Rotate</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="crop" data-i18n="video.crop">Crop</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="speed" data-i18n="video.speed">Speed</button>
+    <button type="button" role="tab" aria-selected="false" class="video-tool-tab" data-tool="audio" data-i18n="video.audio">Audio</button>
   </div>
 
   <div class="video-workspace">
@@ -84,6 +89,68 @@ permalink: /video-tools/
       <div class="video-panel" id="mute-panel" hidden>
         <h3>Remove audio</h3>
         <p>Export a silent copy of the video while keeping its original resolution.</p>
+      </div>
+
+      <div class="video-panel" id="adjust-panel" hidden>
+        <h3>Adjust video</h3>
+        <p>Fine-tune brightness, contrast, color, and effects.</p>
+        <label>Brightness <span class="video-filter-value" id="video-brightness-value">100%</span><input id="video-brightness" type="range" min="0" max="200" value="100"></label>
+        <label>Contrast <span class="video-filter-value" id="video-contrast-value">100%</span><input id="video-contrast" type="range" min="0" max="200" value="100"></label>
+        <label>Saturation <span class="video-filter-value" id="video-saturation-value">100%</span><input id="video-saturation" type="range" min="0" max="200" value="100"></label>
+        <label>Hue <span class="video-filter-value" id="video-hue-value">0°</span><input id="video-hue" type="range" min="-180" max="180" value="0"></label>
+        <label class="video-check-row"><input id="video-grayscale" type="checkbox"> Grayscale</label>
+        <label class="video-check-row"><input id="video-sepia" type="checkbox"> Sepia</label>
+        <label class="video-check-row"><input id="video-invert" type="checkbox"> Invert</label>
+        <button type="button" class="video-reset-button" id="reset-video-adjustments">Reset adjustments</button>
+      </div>
+
+      <div class="video-panel" id="rotate-panel" hidden>
+        <h3>Rotate &amp; mirror</h3>
+        <p>Change the orientation and viewing direction.</p>
+        <div class="video-action-grid">
+          <button type="button" class="video-action-button" data-video-rotate="-90">↶ Rotate left</button>
+          <button type="button" class="video-action-button" data-video-rotate="90">↷ Rotate right</button>
+          <button type="button" class="video-action-button" data-video-flip="horizontal">↔ Flip horizontal</button>
+          <button type="button" class="video-action-button" data-video-flip="vertical">↕ Flip vertical</button>
+        </div>
+      </div>
+
+      <div class="video-panel" id="crop-panel" hidden>
+        <h3>Crop video</h3>
+        <p>Choose a frame for the exported video.</p>
+        <div class="video-crop-grid">
+          <button type="button" class="video-action-button video-crop-ratio active" data-video-ratio="free">Free</button>
+          <button type="button" class="video-action-button video-crop-ratio" data-video-ratio="1">1:1</button>
+          <button type="button" class="video-action-button video-crop-ratio" data-video-ratio="1.333333">4:3</button>
+          <button type="button" class="video-action-button video-crop-ratio" data-video-ratio="1.777778">16:9</button>
+          <button type="button" class="video-action-button video-crop-ratio" data-video-ratio="0.75">3:4</button>
+          <button type="button" class="video-action-button video-crop-ratio" data-video-ratio="0.5625">9:16</button>
+        </div>
+        <label class="video-select-label">Zoom
+          <input id="video-crop-zoom" type="range" min="100" max="200" value="100">
+        </label>
+      </div>
+
+      <div class="video-panel" id="speed-panel" hidden>
+        <h3>Playback speed</h3>
+        <p>Export a slower or faster copy of the video.</p>
+        <div class="video-speed-grid">
+          <button type="button" class="video-action-button video-speed-option" data-speed="0.25">0.25×</button>
+          <button type="button" class="video-action-button video-speed-option" data-speed="0.5">0.5×</button>
+          <button type="button" class="video-action-button video-speed-option active" data-speed="1">1×</button>
+          <button type="button" class="video-action-button video-speed-option" data-speed="1.25">1.25×</button>
+          <button type="button" class="video-action-button video-speed-option" data-speed="1.5">1.5×</button>
+          <button type="button" class="video-action-button video-speed-option" data-speed="2">2×</button>
+        </div>
+      </div>
+
+      <div class="video-panel" id="audio-panel" hidden>
+        <h3>Audio controls</h3>
+        <p>Adjust volume or export a copy without sound.</p>
+        <label>Volume <span class="video-filter-value" id="video-volume-value">100%</span><input id="video-volume" type="range" min="0" max="200" value="100"></label>
+        <label class="video-check-row"><input id="video-mute-check" type="checkbox"> Mute original audio</label>
+        <label class="video-check-row"><input id="video-fade-in" type="checkbox"> Fade in (first 2 seconds)</label>
+        <label class="video-check-row"><input id="video-fade-out" type="checkbox"> Fade out (last 2 seconds)</label>
       </div>
 
       <div class="video-output-summary" id="video-output-summary" hidden>

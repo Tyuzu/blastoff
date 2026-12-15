@@ -151,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const selected = tab.dataset.tool === tool;
       tab.classList.toggle("active", selected);
       tab.setAttribute("aria-selected", String(selected));
+      tab.setAttribute("tabindex", selected ? "0" : "-1");
     });
 
     document.querySelectorAll(".pdf-panel").forEach(panel => {
@@ -182,8 +183,23 @@ document.addEventListener("DOMContentLoaded", () => {
     renderFiles();
   }
 
-  document.querySelectorAll(".pdf-tool-tab").forEach(tab => {
+  const pdfTabs = Array.from(document.querySelectorAll(".pdf-tool-tab"));
+  pdfTabs.forEach(tab => {
+    tab.setAttribute("tabindex", tab.classList.contains("active") ? "0" : "-1");
     tab.addEventListener("click", () => configureTool(tab.dataset.tool));
+    tab.addEventListener("keydown", event => {
+      const currentIndex = pdfTabs.indexOf(tab);
+      let nextIndex = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (currentIndex + 1) % pdfTabs.length;
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (currentIndex - 1 + pdfTabs.length) % pdfTabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = pdfTabs.length - 1;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        pdfTabs[nextIndex].focus();
+        pdfTabs[nextIndex].click();
+      }
+    });
   });
 
   async function downloadPdf(pdf, name) {
@@ -333,3 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   configureTool("merge");
 });
+
+window.addEventListener("pixelette:staged-files", event => {
+    if (event.detail?.length) addFiles(event.detail);
+  });
