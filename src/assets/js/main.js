@@ -438,123 +438,104 @@ document.addEventListener("DOMContentLoaded", () => {
     estimateOutput();
   });
 
-  shell.querySelectorAll("input, select").forEach(control => {
-    control.addEventListener("change", estimateOutput);
+  function updatePreviewTransform() {
+    preview.style.transform = `rotate(${rotationAngle}deg) scale(${flipHorizontal ? -1 : 1}, ${flipVertical ? -1 : 1})`;
+  }
+
+  document.getElementById("rotate-left-button")?.addEventListener("click", () => {
+    if (!sourceImage) {
+      setStatus("Select an image before rotating.");
+      return;
+    }
+    rotationAngle = (rotationAngle - 90 + 360) % 360;
+    updatePreviewTransform();
+    setStatus(`Image rotated left. Current angle: ${rotationAngle}°.`);
+    estimateOutput();
+  });
+
+  document.getElementById("rotate-right-button")?.addEventListener("click", () => {
+    if (!sourceImage) {
+      setStatus("Select an image before rotating.");
+      return;
+    }
+    rotationAngle = (rotationAngle + 90) % 360;
+    updatePreviewTransform();
+    setStatus(`Image rotated right. Current angle: ${rotationAngle}°.`);
+    estimateOutput();
+  });
+
+  document.getElementById("flip-horizontal-button")?.addEventListener("click", () => {
+    if (!sourceImage) {
+      setStatus("Select an image before flipping.");
+      return;
+    }
+    flipHorizontal = !flipHorizontal;
+    updatePreviewTransform();
+    setStatus(`Image flipped ${flipHorizontal ? "horizontally" : "back to original horizontally"}.`);
+    estimateOutput();
+  });
+
+  document.getElementById("flip-vertical-button")?.addEventListener("click", () => {
+    if (!sourceImage) {
+      setStatus("Select an image before flipping.");
+      return;
+    }
+    flipVertical = !flipVertical;
+    updatePreviewTransform();
+    setStatus(`Image flipped ${flipVertical ? "vertically" : "back to original vertically"}.`);
+    estimateOutput();
   });
 
   function getDimensions() {
-    let width = Number(widthInput.value) || sourceImage.naturalWidth;
-    let height = Number(heightInput.value) || sourceImage.naturalHeight;
-    width = Math.min(10000, Math.max(1, width));
-    height = Math.min(10000, Math.max(1, height));
+    let width = Math.max(1, Number(widthInput.value) || sourceImage?.naturalWidth || 1);
+    let height = Math.max(1, Number(heightInput.value) || sourceImage?.naturalHeight || 1);
+
+    if (activeTool === "rotate") {
+      width = sourceImage.naturalWidth;
+      height = sourceImage.naturalHeight;
+    }
+
     return { width, height };
   }
 
   function canvasFilter() {
-    const value = id => document.getElementById(id).value;
-    const exposure = Number(value("exposure-range"));
-    const brightness = Math.max(0, Number(value("brightness-range")) + exposure);
-    const contrast = Math.max(0, Number(value("contrast-range")) + Number(value("sharpen-range")) * 0.35);
-    const parts = [
-      `brightness(${brightness}%)`,
-      `contrast(${contrast}% )`,
-      `saturate(${value("saturation-range")}% )`,
-      `hue-rotate(${Number(value("hue-range")) + Number(value("warmth-range")) * 0.15}deg)`,
-      `blur(${value("blur-range")}px)`
+    const get = id => document.getElementById(id);
+    const brightness = Number(get("brightness-range")?.value || 100);
+    const contrast = Number(get("contrast-range")?.value || 100);
+    const saturation = Number(get("saturation-range")?.value || 100);
+    const hue = Number(get("hue-range")?.value || 0);
+    const blur = Number(get("blur-range")?.value || 0);
+    const exposure = Number(get("exposure-range")?.value || 0);
+    const warmth = Number(get("warmth-range")?.value || 0);
+    const tint = Number(get("tint-range")?.value || 0);
+
+    const filters = [
+      `brightness(${Math.max(0, brightness + exposure)}%)`,
+      `contrast(${contrast}%)`,
+      `saturate(${saturation}%)`,
+      `hue-rotate(${hue + warmth * 0.15 + tint * 0.2}deg)`,
+      `blur(${blur}px)`
     ];
-    if (document.getElementById("grayscale-check").checked) parts.push("grayscale(100%)");
-    if (document.getElementById("sepia-check").checked) parts.push("sepia(100%)");
-    if (document.getElementById("invert-check").checked) parts.push("invert(100%)");
-    return parts.join(" ");
-  }
 
-  function applyPixelEffects(canvas) {
-    const context = canvas.getContext("2d", { willReadFrequently: true });
-    const vignette = Number(document.getElementById("vignette-range").value) / 100;
-    const fade = Number(document.getElementById("fade-range").value) / 100;
-    const grain = Number(document.getElementById("grain-range").value) / 100;
-    const warmth = Number(document.getElementById("warmth-range").value);
-    const tint = Number(document.getElementById("tint-range").value);
-    const highlights = Number(document.getElementById("highlights-range").value);
-    const shadows = Number(document.getElementById("shadows-range").value);
-    const whites = Number(document.getElementById("whites-range").value);
-    const blacks = Number(document.getElementById("blacks-range").value);
-    const posterize = document.getElementById("posterize-check").checked;
+    if (get("grayscale-check")?.checked) filters.push("grayscale(1)");
+    if (get("sepia-check")?.checked) filters.push("sepia(1)");
+    if (get("invert-check")?.checked) filters.push("invert(1)");
 
-    if (!vignette && !fade && !grain && !warmth && !tint && !highlights && !shadows && !whites && !blacks && !posterize) return canvas;
-
-    const image = context.getImageData(0, 0, canvas.width, canvas.height);
-    const data = image.data;
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const maxDistance = Math.sqrt(cx * cx + cy * cy);
-
-    for (let i = 0; i < data.length; i += 4) {
-      let r = data[i], g = data[i + 1], b = data[i + 2];
-      const luminance = (r * 299 + g * 587 + b * 114) / 1000;
-      const highlightAdjust = ((luminance - 128) / 127) * highlights * 0.45;
-      const shadowAdjust = ((128 - luminance) / 128) * shadows * 0.45;
-      const toneAdjust = highlightAdjust + shadowAdjust + whites * (luminance / 255) * 0.35 - blacks * ((255 - luminance) / 255) * 0.35;
-      r += toneAdjust;
-      g += toneAdjust;
-      b += toneAdjust;
-
-      r += warmth * 0.55 + tint * 0.15;
-      g += tint * 0.25;
-      b -= warmth * 0.35 - tint * 0.15;
-
-      if (fade) {
-        r = r * (1 - fade * 0.28) + 235 * fade * 0.28;
-        g = g * (1 - fade * 0.28) + 235 * fade * 0.28;
-        b = b * (1 - fade * 0.28) + 225 * fade * 0.28;
-      }
-
-      if (posterize) {
-        r = Math.round(r / 32) * 32;
-        g = Math.round(g / 32) * 32;
-        b = Math.round(b / 32) * 32;
-      }
-
-      if (grain) {
-        const noise = (Math.random() - 0.5) * grain * 70;
-        r += noise; g += noise; b += noise;
-      }
-
-      if (vignette) {
-        const pixel = i / 4;
-        const x = pixel % canvas.width;
-        const y = Math.floor(pixel / canvas.width);
-        const distance = Math.sqrt((x - cx) ** 2 + (y - cy) ** 2) / maxDistance;
-        const amount = Math.max(0, (distance - 0.45) * vignette * 1.25);
-        r *= 1 - amount; g *= 1 - amount; b *= 1 - amount;
-      }
-
-      data[i] = Math.max(0, Math.min(255, r));
-      data[i + 1] = Math.max(0, Math.min(255, g));
-      data[i + 2] = Math.max(0, Math.min(255, b));
-    }
-    context.putImageData(image, 0, 0);
-    return canvas;
+    return filters.join(" ");
   }
 
   async function renderCanvas() {
     if (!sourceImage) return null;
 
-    const mode = document.getElementById("resize-mode").value;
-    let baseWidth = sourceImage.naturalWidth;
-    let baseHeight = sourceImage.naturalHeight;
-
-    if (activeTool !== "convert" && activeTool !== "compress") {
-      ({ width: baseWidth, height: baseHeight } = getDimensions());
-    }
-
+    const base = getDimensions();
     const swapsDimensions = rotationAngle === 90 || rotationAngle === 270;
     const canvas = document.createElement("canvas");
-    canvas.width = swapsDimensions ? baseHeight : baseWidth;
-    canvas.height = swapsDimensions ? baseWidth : baseHeight;
-    const context = canvas.getContext("2d", { alpha: true });
+    canvas.width = swapsDimensions ? base.height : base.width;
+    canvas.height = swapsDimensions ? base.width : base.height;
 
+    const context = canvas.getContext("2d", { alpha: true });
     const format = currentFormat();
+
     if (format === "image/jpeg") {
       context.fillStyle = "#ffffff";
       context.fillRect(0, 0, canvas.width, canvas.height);
@@ -565,9 +546,9 @@ document.addEventListener("DOMContentLoaded", () => {
     context.rotate(rotationAngle * Math.PI / 180);
     context.scale(flipHorizontal ? -1 : 1, flipVertical ? -1 : 1);
 
-    if (activeTool === "resize" && mode === "crop") {
+    if (activeTool === "resize" && document.getElementById("resize-mode").value === "crop") {
       const sourceRatio = sourceImage.naturalWidth / sourceImage.naturalHeight;
-      const targetRatio = baseWidth / baseHeight;
+      const targetRatio = base.width / base.height;
       let sx = 0;
       let sy = 0;
       let sw = sourceImage.naturalWidth;
@@ -580,58 +561,73 @@ document.addEventListener("DOMContentLoaded", () => {
         sh = sourceImage.naturalWidth / targetRatio;
         sy = (sourceImage.naturalHeight - sh) / 2;
       }
-      context.drawImage(sourceImage, sx, sy, sw, sh, -baseWidth / 2, -baseHeight / 2, baseWidth, baseHeight);
+
+      context.drawImage(sourceImage, sx, sy, sw, sh, -base.width / 2, -base.height / 2, base.width, base.height);
     } else {
-      context.drawImage(sourceImage, -baseWidth / 2, -baseHeight / 2, baseWidth, baseHeight);
+      context.drawImage(sourceImage, -base.width / 2, -base.height / 2, base.width, base.height);
     }
 
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.filter = "none";
 
-    if (cropRatio) {
-      const cropCanvas = document.createElement("canvas");
-      const sourceRatio = canvas.width / canvas.height;
-      let sx = 0, sy = 0, sw = canvas.width, sh = canvas.height;
-      if (sourceRatio > cropRatio) {
-        sw = canvas.height * cropRatio;
-        sx = (canvas.width - sw) / 2;
-      } else {
-        sh = canvas.width / cropRatio;
-        sy = (canvas.height - sh) / 2;
-      }
-      cropCanvas.width = Math.max(1, Math.round(sw));
-      cropCanvas.height = Math.max(1, Math.round(sh));
-      cropCanvas.getContext("2d").drawImage(canvas, sx, sy, sw, sh, 0, 0, cropCanvas.width, cropCanvas.height);
-      return applyPixelEffects(cropCanvas);
+    const vignette = Number(document.getElementById("vignette-range")?.value || 0);
+    if (vignette > 0) {
+      const gradient = context.createRadialGradient(
+        canvas.width / 2,
+        canvas.height / 2,
+        Math.min(canvas.width, canvas.height) * 0.18,
+        canvas.width / 2,
+        canvas.height / 2,
+        Math.max(canvas.width, canvas.height) * 0.72
+      );
+      gradient.addColorStop(0, "rgba(0,0,0,0)");
+      gradient.addColorStop(1, `rgba(0,0,0,${vignette / 180})`);
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, canvas.width, canvas.height);
     }
 
-    return applyPixelEffects(canvas);
+    return canvas;
   }
 
   async function estimateOutput() {
     if (!sourceImage) return;
+
+    const canvas = await renderCanvas();
+    if (!canvas) return;
+
+    const format = currentFormat();
+    const quality = activeTool === "compress"
+      ? Number(document.getElementById("quality-range").value) / 100
+      : format === "image/jpeg" ? 0.82 : undefined;
+
     try {
-      const canvas = await renderCanvas();
-      const format = currentFormat();
-      const quality = activeTool === "compress" ? Number(qualityRange.value) / 100 : 0.92;
       const blob = await new Promise(resolve => canvas.toBlob(resolve, format, quality));
-      outputSize.textContent = blob ? formatBytes(blob.size) : "Unavailable";
+      outputSize.textContent = blob ? formatBytes(blob.size) : "—";
     } catch {
-      outputSize.textContent = "Unavailable";
+      outputSize.textContent = "—";
     }
   }
 
   downloadButton.addEventListener("click", async () => {
-    if (!sourceImage) return;
+    if (!sourceImage) {
+      setStatus("Select an image to begin.");
+      return;
+    }
+
     downloadButton.disabled = true;
-    setStatus("Processing image…");
+    setStatus("Preparing download…");
 
     try {
       const canvas = await renderCanvas();
+      if (!canvas) return;
+
       const format = currentFormat();
-      const quality = activeTool === "compress" ? Number(qualityRange.value) / 100 : 0.92;
+      const quality = activeTool === "compress"
+        ? Number(document.getElementById("quality-range").value) / 100
+        : format === "image/jpeg" ? 0.82 : undefined;
+
       const blob = await new Promise(resolve => canvas.toBlob(resolve, format, quality));
-      if (!blob) throw new Error("Could not export this format.");
+      if (!blob) throw new Error("The image could not be created.");
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -640,38 +636,12 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      URL.revokeObjectURL(url);
-      setStatus(`Done — downloaded ${formatBytes(blob.size)} ${outputExtension(format).toUpperCase()} image.`);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus("Image downloaded successfully.");
     } catch (error) {
-      setStatus(error.message || "Unable to process this image.");
+      setStatus(error.message || "The image could not be downloaded.");
     } finally {
       downloadButton.disabled = false;
-    }
-  });
-
-  let isFullscreen = false;
-
-  function openFullscreen() {
-    if (shell.requestFullscreen) shell.requestFullscreen();
-    isFullscreen = true;
-  }
-
-  function closeFullscreen() {
-    if (document.exitFullscreen) document.exitFullscreen();
-    isFullscreen = false;
-  }
-
-  fullscreenButton.addEventListener("click", () => {
-    if (isFullscreen) {
-      closeFullscreen();
-    } else {
-      openFullscreen();
-    }
-  });
-
-  document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement) {
-      isFullscreen = false;
     }
   });
 });

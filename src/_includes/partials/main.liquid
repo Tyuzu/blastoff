@@ -4,12 +4,32 @@
 
     <header class="page-header">
 
-      {%- if page.url == '/image-tools/' -%}{%- assign titleKey = 'tools.image.title' -%}{%- assign descriptionKey = 'tools.image.description' -%}{%- elsif page.url == '/video-tools/' -%}{%- assign titleKey = 'tools.video.title' -%}{%- assign descriptionKey = 'tools.video.description' -%}{%- elsif page.url == '/pdf-tools/' -%}{%- assign titleKey = 'tools.pdf.title' -%}{%- assign descriptionKey = 'tools.pdf.description' -%}{%- endif -%}
-      <h1{% if titleKey %} data-i18n="{{ titleKey }}"{% endif %}>{{ title }}</h1>
+      {%- if page.url == '/image-tools/' -%}{%- assign titleKey = 'tools.image.title' -%}{%- assign descriptionKey = 'tools.image.description' -%}{%- assign toolEyebrow = 'Image editor' -%}{%- assign toolIcon = 'I' -%}{%- assign toolMeta = 'Resize · Crop · Compress' -%}{%- elsif page.url == '/video-tools/' -%}{%- assign titleKey = 'tools.video.title' -%}{%- assign descriptionKey = 'tools.video.description' -%}{%- assign toolEyebrow = 'Video editor' -%}{%- assign toolIcon = 'V' -%}{%- assign toolMeta = 'Trim · Convert · Adjust' -%}{%- elsif page.url == '/pdf-tools/' -%}{%- assign titleKey = 'tools.pdf.title' -%}{%- assign descriptionKey = 'tools.pdf.description' -%}{%- assign toolEyebrow = 'PDF workspace' -%}{%- assign toolIcon = 'P' -%}{%- assign toolMeta = 'Merge · Split · Optimize' -%}{%- endif -%}
 
-      {% if description %}
-        <p{% if descriptionKey %} data-i18n="{{ descriptionKey }}"{% endif %}>{{ description }}</p>
-      {% endif %}
+      <div class="page-header-inner">
+        <div class="page-header-copy">
+          {% if toolEyebrow %}<span class="page-header-eyebrow">{{ toolEyebrow }} · 100% browser-based</span>{% endif %}
+          <h1{% if titleKey %} data-i18n="{{ titleKey }}"{% endif %}>{{ title }}</h1>
+
+          {% if description %}
+            <p{% if descriptionKey %} data-i18n="{{ descriptionKey }}"{% endif %}>{{ description }}</p>
+          {% endif %}
+
+          {% if toolMeta %}
+            <ul class="page-header-meta" aria-label="Tool features">
+              <li>{{ toolMeta }}</li>
+              <li>Files stay on your device</li>
+              <li>No account needed</li>
+            </ul>
+          {% endif %}
+        </div>
+
+        {% if toolIcon %}
+          <div class="page-header-art" aria-hidden="true">
+            <span>{{ toolIcon }}</span>
+          </div>
+        {% endif %}
+      </div>
 
     </header>
 
