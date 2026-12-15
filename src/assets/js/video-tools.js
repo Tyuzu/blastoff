@@ -121,24 +121,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
   fullscreenButton?.addEventListener("click", async () => {
     try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else if (previewCard.requestFullscreen) {
-        await previewCard.requestFullscreen();
+      const fullscreenElement = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fullscreenElement) {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } else if (shell.requestFullscreen) {
+        await shell.requestFullscreen();
+      } else if (shell.webkitRequestFullscreen) {
+        shell.webkitRequestFullscreen();
+      } else {
+        setStatus("Fullscreen is not available in this browser.");
+        return;
       }
     } catch {
       setStatus("Fullscreen is not available in this browser.");
     }
   });
 
-  document.addEventListener("fullscreenchange", () => {
-    const active = document.fullscreenElement === previewCard;
+  function syncFullscreenButton() {
+    const active = document.fullscreenElement === shell || document.webkitFullscreenElement === shell;
     if (fullscreenButton) {
       fullscreenButton.textContent = active ? "×" : "⛶";
-      fullscreenButton.title = active ? "Exit fullscreen" : "View fullscreen";
-      fullscreenButton.setAttribute("aria-label", active ? "Exit fullscreen" : "View video fullscreen");
+      fullscreenButton.title = active ? "Exit fullscreen" : "View editor fullscreen";
+      fullscreenButton.setAttribute("aria-label", active ? "Exit video editor fullscreen" : "View video editor fullscreen");
     }
-  });
+  }
+
+  document.addEventListener("fullscreenchange", syncFullscreenButton);
+  document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
 
   ["dragenter", "dragover"].forEach(name => dropzone.addEventListener(name, event => {
     event.preventDefault();

@@ -1042,6 +1042,23 @@ select {
   text-align: center;
 }
 
+/* Fullscreen the complete video editor shell */
+.video-tool-shell:fullscreen,
+.video-tool-shell:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.video-tool-shell:fullscreen .video-workspace,
+.video-tool-shell:-webkit-full-screen .video-workspace {
+  min-height: calc(100vh - 180px);
+}
+
 /* ==========================================================================
    Enhanced Tool Page Headers
    ========================================================================== */
